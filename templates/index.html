@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Music Recommendation System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Music Recommendation System</h1>
+  </header>
+
+  <main class="stage">
+    <!-- Camera Panel -->
+    <div class="panel camera-panel">
+      <video id="video" autoplay playsinline></video>
+      <div class="controls">
+        <button id="start" class="btn-start">Start Camera</button>
+        <button id="capture" class="btn-capture">Capture & Predict</button>
+      </div>
+    </div>
+
+    <!-- Prediction Panel -->
+    <div class="panel pred-panel">
+      <p class="label">Detected Emotion:</p>
+      <p class="value">
+        <span id="emotion_label" class="emotion-badge">-</span>
+      </p>
+      <!-- Default placeholder image -->
+      <img id="preview" src="{{ url_for('static', filename='images/default.jpg') }}" alt="Captured Image">
+    </div>
+  </main>
+
+  <!-- Songs Section -->
+  <section class="panel songs-panel" id="songs">
+    <h3>Recommended Songs</h3>
+    <div id="songs-list"></div>
+  </section>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
